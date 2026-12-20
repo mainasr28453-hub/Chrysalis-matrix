@@ -1,0 +1,1348 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0A0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chrysalis Matrix">
+<meta name="description" content="The Chrysalis Matrix - Smart Strawberry Packaging Monitoring System">
+<title>The Chrysalis Matrix | Smart Packaging</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+ --bg:#0B0A0F;
+ --panel:#15131B;
+ --panel2:#1B1720;
+ --gold:#D8B472;
+ --ruby:#B8294B;
+ --emerald:#2ECC9A;
+ --white:#F8F4EF;
+ --muted:#99919D;
+ --border:rgba(216,180,114,.16);
+ --glass:rgba(255,255,255,.035);
+ --danger:#D84D55;
+ --orange:#E99B4B;
+ --shadow:0 18px 55px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 90% 0%,rgba(184,41,75,.12),transparent 35%),
+ radial-gradient(ellipse at 0% 55%,rgba(216,180,114,.07),transparent 35%),
+ var(--bg);
+ color:var(--white);
+ font-family:'Cairo',sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:3px;
+}
+.app{max-width:1500px;margin:auto;padding:25px 30px 80px}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;padding:15px 0 24px;
+ border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-icon{
+ width:45px;height:45px;border-radius:15px;
+ background:linear-gradient(145deg,#D8B472,#8B6336);
+ display:grid;place-items:center;color:#160F13;
+ font-size:23px;
+ box-shadow:0 0 30px rgba(216,180,114,.18);
+}
+.brand-name{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:1.5px;font-size:17px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+.top-status{
+ border:1px solid var(--border);border-radius:30px;
+ padding:9px 15px;color:var(--emerald);font-size:11px;
+ display:flex;align-items:center;gap:8px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
+.hero{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:30px;align-items:center;padding:40px 0 30px;
+}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-family:'Manrope',sans-serif}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.35;margin:12px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:2;max-width:620px;font-size:14px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.pill{
+ border:1px solid var(--border);border-radius:30px;
+ padding:7px 13px;font-size:10px;color:#D6CBD0;
+ background:var(--glass);
+}
+.hero-visual{
+ min-height:290px;position:relative;display:grid;place-items:center;
+ border:1px solid var(--border);border-radius:30px;
+ background:radial-gradient(circle,rgba(184,41,75,.12),rgba(255,255,255,.015) 60%);
+ overflow:hidden;
+}
+.hero-visual:before,.hero-visual:after{
+ content:"";position:absolute;border:1px solid rgba(216,180,114,.15);
+ border-radius:50%;width:230px;height:230px;
+}
+.hero-visual:after{width:290px;height:290px}
+#strawberry{width:205px;height:235px;z-index:1;filter:drop-shadow(0 0 25px rgba(184,41,75,.3));transition:filter .5s}
+.fresh-caption{position:absolute;bottom:18px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:38px 0 17px;
+}
+.section-head h2{font-size:17px;margin:0}
+.section-head small{font-size:10px;color:var(--muted)}
+.grid{display:grid;gap:15px}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+ border:1px solid var(--border);
+ border-radius:20px;padding:19px;
+ box-shadow:var(--shadow);
+ backdrop-filter:blur(18px);
+ min-width:0;
+}
+.metric{position:relative;overflow:hidden}
+.metric:after{
+ content:"";position:absolute;width:80px;height:80px;
+ border-radius:50%;background:rgba(216,180,114,.055);
+ left:-25px;top:-30px;
+}
+.metric-label{font-size:11px;color:var(--muted)}
+.metric-value{
+ font-family:'Manrope',sans-serif;font-size:32px;font-weight:800;
+ margin:12px 0 5px;direction:ltr;text-align:right;
+}
+.metric-unit{font-size:11px;color:var(--muted)}
+.metric-note{font-size:10px;color:var(--gold);margin-top:10px}
+.metric-icon{font-size:17px;color:var(--gold)}
+.science-badge{
+ display:flex;align-items:center;gap:9px;
+ background:rgba(46,204,154,.07);
+ border:1px solid rgba(46,204,154,.28);
+ color:#8FE8C8;border-radius:12px;
+ padding:13px 15px;font-size:11px;margin:20px 0;
+ line-height:1.8;
+}
+.science-badge strong{color:var(--emerald)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel-title{font-size:13px;font-weight:700;margin:0 0 17px}
+.chart-wrap{height:260px;position:relative}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.field input{
+ width:100%;border:1px solid var(--border);
+ border-radius:12px;background:#100E14;color:var(--white);
+ padding:12px;direction:ltr;text-align:left;
+}
+.field input[type=color]{height:46px;padding:5px;cursor:pointer}
+.field input[type=file]{font-size:10px}
+.field input:focus{border-color:var(--gold);outline:none}
+.help{font-size:10px;color:var(--muted);line-height:1.8;margin-top:7px}
+.btn{
+ border:1px solid var(--border);border-radius:12px;
+ background:rgba(216,180,114,.08);color:var(--gold);
+ padding:11px 16px;font-size:11px;font-weight:700;
+ transition:.2s;
+}
+.btn:hover{background:rgba(216,180,114,.17);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#D8B472,#A77B42);color:#171017;border:0}
+.btn.ruby{background:rgba(184,41,75,.13);color:#F08DA3;border-color:rgba(184,41,75,.35)}
+.btn.green{background:rgba(46,204,154,.1);color:var(--emerald);border-color:rgba(46,204,154,.3)}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.quick-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.color-btn{
+ border:1px solid rgba(255,255,255,.1);border-radius:11px;
+ padding:11px 5px;color:white;font-size:10px;
+}
+.color-btn span{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 7px;border:1px solid #ffffff35}
+.status-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0}
+.status-text{font-size:11px;color:var(--muted)}
+.status-value{font-size:11px;font-weight:700}
+.progress{height:7px;background:#2A242D;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress div{height:100%;border-radius:20px;transition:width .4s}
+.reading-result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.mini{
+ padding:12px;background:rgba(255,255,255,.025);
+ border:1px solid rgba(255,255,255,.06);border-radius:12px;
+}
+.mini small{display:block;color:var(--muted);font-size:9px}
+.mini strong{display:block;font:700 18px Manrope;margin-top:7px;direction:ltr;text-align:right}
+.color-preview{
+ height:55px;border-radius:12px;border:1px solid #ffffff22;
+ margin-top:13px;display:flex;align-items:center;justify-content:center;
+ font-size:10px;color:#171017;font-weight:800;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px;font-size:10px}
+th,td{text-align:right;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:var(--gold);font-weight:600}
+td{color:#D8D1D6;direction:ltr}
+td:first-child,th:first-child{text-align:right;direction:rtl}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.note{
+ background:rgba(216,180,114,.045);border:1px solid var(--border);
+ border-radius:14px;padding:15px;font-size:10px;color:#C5B8A9;line-height:2;
+ margin-top:18px;
+}
+.system-footer{text-align:center;padding:40px 0 10px;color:#746D77;font-size:10px;letter-spacing:1px}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,120px);
+ background:#211C26;border:1px solid var(--gold);color:var(--white);
+ padding:13px 20px;border-radius:14px;z-index:99;
+ font-size:11px;transition:.35s;box-shadow:var(--shadow);
+ max-width:90%;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.camera-preview{max-width:100%;max-height:190px;border-radius:12px;margin-top:12px;display:none}
+@media(max-width:900px){
+ .grid-4{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr}
+ .hero-visual{min-height:250px}
+}
+@media(max-width:600px){
+ .app{padding:15px 14px 60px}
+ .topbar{padding:10px 0 18px}
+ .brand-name{font-size:13px}
+ .top-status{font-size:9px;padding:7px 9px}
+ .hero{padding:27px 0 15px;gap:15px}
+ .hero h1{font-size:34px}
+ .hero p{font-size:12px}
+ .hero-visual{min-height:240px}
+ .two-col{grid-template-columns:1fr}
+ .grid-3{grid-template-columns:repeat(2,1fr)}
+ .grid-4{gap:9px}
+ .card{padding:14px;border-radius:16px}
+ .metric-value{font-size:25px}
+ .reading-result{grid-template-columns:repeat(2,1fr)}
+ .section-head{margin-top:29px}
+ .quick-colors{grid-template-columns:repeat(2,1fr)}
+ .input-grid{grid-template-columns:1fr}
+ .chart-wrap{height:240px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">✧</div>
+  <div>
+   <div class="brand-name">THE CHRYSALIS MATRIX</div>
+   <div class="brand-sub">INTELLIGENT STRAWBERRY PACKAGING</div>
+  </div>
+ </div>
+ <div class="top-status"><span class="dot"></span> SYSTEM READY</div>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">NEXT GENERATION · BIO-NANOMATERIALS</div>
+  <h1>حماية ذكية.<br><span>نضارة يمكن تتبعها.</span></h1>
+  <p>
+   منصة مراقبة ذكية لتغليف الفراولة، تجمع بين الحرير الحيوي
+   وألياف السليلوز النانوية ونقاط الكربون، مع نافذة لونية
+   ومستشعر مقاومة لتتبع مؤشرات جودة المنتج.
+  </p>
+  <div class="hero-meta">
+   <span class="pill">SILK FIBROIN</span>
+   <span class="pill">RICE HUSK CNFs</span>
+   <span class="pill">COFFEE CARBON DOTS</span>
+   <span class="pill">PASSIVE NFC</span>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <svg id="strawberry" viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="berryGrad" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#FF718B"/>
+     <stop offset="55%" stop-color="#B8294B"/>
+     <stop offset="100%" stop-color="#6C102D"/>
+    </linearGradient>
+    <radialGradient id="berryGlow">
+     <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".8"/>
+     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#72DDA4"/>
+     <stop offset="100%" stop-color="#1B704A"/>
+    </linearGradient>
+   </defs>
+   <path d="M110 57 C86 26 53 28 42 43 C69 43 81 59 100 69
+    C66 56 43 67 39 84 C67 71 86 81 104 88
+    C117 65 146 57 174 65 C155 38 128 37 110 57Z"
+    fill="url(#leafGrad)"/>
+   <path id="berryBody" d="M110 70 C75 52 31 83 43 130
+    C54 176 89 218 110 233 C132 217 170 174 180 130
+    C191 83 145 52 110 70Z" fill="url(#berryGrad)"/>
+   <ellipse cx="77" cy="102" rx="27" ry="48" fill="url(#berryGlow)" opacity=".3"/>
+   <g id="berrySeeds" fill="#FFD88D">
+    <ellipse cx="75" cy="105" rx="2" ry="4"/>
+    <ellipse cx="110" cy="94" rx="2" ry="4"/>
+    <ellipse cx="145" cy="108" rx="2" ry="4"/>
+    <ellipse cx="61" cy="139" rx="2" ry="4"/>
+    <ellipse cx="92" cy="135" rx="2" ry="4"/>
+    <ellipse cx="127" cy="132" rx="2" ry="4"/>
+    <ellipse cx="159" cy="141" rx="2" ry="4"/>
+    <ellipse cx="78" cy="171" rx="2" ry="4"/>
+    <ellipse cx="111" cy="167" rx="2" ry="4"/>
+    <ellipse cx="143" cy="173" rx="2" ry="4"/>
+    <ellipse cx="96" cy="199" rx="2" ry="4"/>
+    <ellipse cx="125" cy="202" rx="2" ry="4"/>
+   </g>
+   <ellipse cx="84" cy="110" rx="8" ry="17" fill="#FFFFFF" opacity=".13"/>
+  </svg>
+  <div class="fresh-caption" id="berryCaption">FRESHNESS SIGNATURE · DAY 00</div>
+ </div>
+</section>
+
+<div class="science-badge">
+ <span>✦</span>
+ <div><strong>تقدير نموذجي معاير من اللون والمقاومة والحرارة</strong><br>
+ المؤشرات الحسابية تقديرات استكشافية وليست قياسات مباشرة للغازات أو العفن أو الأكسجين.</div>
+</div>
+
+<div class="section-head">
+ <h2>01 — مؤشرات حالة الفراولة</h2>
+ <small>LIVE MODEL OUTPUT</small>
+</div>
+
+<section class="grid grid-4">
+ <div class="card metric">
+  <div class="metric-label">✦ النضارة الكلية</div>
+  <div class="metric-value" id="freshness">--%</div>
+  <div class="metric-note" id="freshStatus">في انتظار القراءة</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">◷ العمر المتبقي التقديري</div>
+  <div class="metric-value" id="remaining">--</div>
+  <div class="metric-unit">أيام تقديرية</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">◉ الرطوبة المقدرة</div>
+  <div class="metric-value" id="moisture">--%</div>
+  <div class="metric-unit">Estimated Moisture</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">⌁ الرقم الهيدروجيني</div>
+  <div class="metric-value" id="ph">--</div>
+  <div class="metric-unit">Estimated pH · 3.3–7.8</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">◈ الغازات والأمينات</div>
+  <div class="metric-value" id="gases">--%</div>
+  <div class="metric-unit">Volatile Gases / Amines Index</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">⚠ مخاطر العفن</div>
+  <div class="metric-value" id="mold">--%</div>
+  <div class="metric-unit">Modelled Mold Risk</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">◌ فرق اللون</div>
+  <div class="metric-value" id="deltaE">--</div>
+  <div class="metric-unit">ΔE · RGB Approximation</div>
+ </div>
+ <div class="card metric">
+  <div class="metric-label">⌁ تغير المقاومة</div>
+  <div class="metric-value" id="deltaR">--%</div>
+  <div class="metric-unit">ΔR / R0</div>
+ </div>
+</section>
+
+<div class="section-head">
+ <h2>02 — لوحة التحليل الكيميائي</h2>
+ <small>ESTIMATED BIOCHEMICAL INDICATORS</small>
+</div>
+
+<section class="grid grid-3">
+ <div class="card">
+  <div class="metric-label">نشاط كيس امتصاص الأكسجين</div>
+  <div class="metric-value" id="oxygen">--%</div>
+  <div class="progress"><div id="oxygenBar" style="width:0%;background:var(--emerald)"></div></div>
+  <div class="help">مؤشر افتراضي لحالة الكيس، وليس قياساً لتركيز الأكسجين.</div>
+ </div>
+ <div class="card">
+  <div class="metric-label">حاجز ZnO / Coffee</div>
+  <div class="metric-value" id="barrier">--%</div>
+  <div class="progress"><div id="barrierBar" style="width:0%;background:var(--gold)"></div></div>
+  <div class="help">قيمة افتراضية ثابتة لحين إدخال بيانات اختبار نفاذية فعلية.</div>
+ </div>
+ <div class="card">
+  <div class="metric-label">حالة المؤشر اللوني</div>
+  <div class="metric-value" id="colorState" style="font-size:19px">--</div>
+  <div class="color-preview" id="colorPreview">COLOR SIGNATURE</div>
+  <div class="help" id="colorDescription">لم يتم تحديد لون المؤشر بعد.</div>
+ </div>
+</section>
+
+<div class="section-head">
+ <h2>03 — إدخال القراءات والمعايرة</h2>
+ <small>SENSOR ACQUISITION</small>
+</div>
+
+<section class="two-col">
+
+ <div class="card">
+  <h3 class="panel-title">⌁ مستشعر الجرافيت الكهربائي</h3>
+  <div class="input-grid">
+   <div class="field">
+    <label>المقاومة المقاسة (kΩ)</label>
+    <input type="number" id="resistance" min="0.001" step="0.01" value="20">
+    <div class="help">أدخل القراءة من جهاز القياس الفعلي.</div>
+   </div>
+   <div class="field">
+    <label>درجة الحرارة (°C)</label>
+    <input type="number" id="temperature" step="0.1" value="4">
+    <div class="help">القراءة من مقياس الحرارة.</div>
+   </div>
+  </div>
+
+  <div class="field" style="margin-top:17px">
+   <label>المقاومة المرجعية R0 (kΩ)</label>
+   <input type="number" id="baseline" min="0.001" step="0.01" value="20">
+   <div class="help">يجب تحديدها من قياس المستشعر في حالة مرجعية موثقة.</div>
+  </div>
+
+  <div class="btn-group">
+   <button class="btn" onclick="setBaseline()">تعيين المقاومة الحالية R0</button>
+  </div>
+
+  <div class="note">
+   <strong>GRAPHITE SENSOR</strong><br>
+   المستشعر المقترح: جرافيت متقشر من أقلام 2B–6B، مع وسط آجار وأقطاب فويل ألومنيوم. لا يمكن اعتبار المقاومة وحدها مقياساً انتقائياً للأمينات دون معايرة تجريبية.
+  </div>
+ </div>
+
+ <div class="card">
+  <h3 class="panel-title">◈ نافذة قشر البصل الأحمر</h3>
+
+  <div class="field">
+   <label>اختيار اللون يدوياً</label>
+   <input type="color" id="colorPicker" value="#B8294B">
+  </div>
+
+  <div class="field" style="margin-top:14px">
+   <label>التقاط صورة أو رفع صورة للمؤشر</label>
+   <input type="file" id="imageInput" accept="image/*" capture="environment">
+   <img id="cameraPreview" class="camera-preview" alt="صورة المؤشر">
+   <div class="help">يُحسب متوسط RGB من المنطقة المركزية للصورة. يفضل تصوير المؤشر في إضاءة ثابتة وعلى خلفية محايدة.</div>
+  </div>
+
+  <div class="color-preview" id="inputColorPreview">CURRENT COLOR</div>
+
+  <div class="quick-colors">
+   <button class="color-btn" style="background:#B8294B" onclick="quickColor('fresh')">
+    <span style="background:#E94D78"></span>وردي طازج
+   </button>
+   <button class="color-btn" style="background:#B56B2E" onclick="quickColor('orange')">
+    <span style="background:#E99B4B"></span>برتقالي
+   </button>
+   <button class="color-btn" style="background:#77702D" onclick="quickColor('yellow')">
+    <span style="background:#A69A42"></span>أصفر زيتوني
+   </button>
+   <button class="color-btn" style="background:#285B38" onclick="quickColor('green')">
+    <span style="background:#2ECC9A"></span>أخضر تالف
+   </button>
+  </div>
+
+  <canvas id="imageCanvas" style="display:none"></canvas>
+ </div>
+
+</section>
+
+<div class="section-head">
+ <h2>04 — تسجيل المسح وحفظ القراءة</h2>
+ <small>NFC & DATA LOGGING</small>
+</div>
+
+<div class="card">
+ <div class="two-col">
+  <div>
+   <h3 class="panel-title">◉ NFC INTERFACE · 13.56 MHz</h3>
+   <p class="help" style="font-size:11px">
+    يمكن استخدام ملصق NFC لفتح صفحة العبوة على الهاتف. أما قراءة المقاومة والغازات فتحتاج إلى دائرة إلكترونية وواجهة نقل بيانات منفصلة؛ الملصق القياسي لا يقيسها أو يبثها تلقائياً.
+   </p>
+   <div class="status-row">
+    <span class="status-text">حالة NFC</span>
+    <span class="status-value" id="nfcStatus" style="color:var(--gold)">READY</span>
+   </div>
+   <div class="btn-group">
+    <button class="btn primary" onclick="scanNFC()">تسجيل مسح NFC</button>
+    <button class="btn" onclick="openNFCInfo()">معلومات التوافق</button>
+   </div>
+  </div>
+  <div>
+   <h3 class="panel-title">⌁ حفظ وتحليل البيانات</h3>
+   <p class="help" style="font-size:11px">
+    سجل كل قراءة مع وقتها وبياناتها. يتم حفظ السجل محلياً على الجهاز باستخدام localStorage.
+   </p>
+   <div class="btn-group">
+    <button class="btn primary" onclick="recordReading()">＋ تسجيل القراءة</button>
+    <button class="btn green" onclick="exportCSV()">↓ تصدير CSV</button>
+    <button class="btn ruby" onclick="clearHistory()">مسح السجل</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="section-head">
+ <h2>05 — الرسوم البيانية التفاعلية</h2>
+ <small>REAL-TIME DATA VISUALIZATION</small>
+</div>
+
+<section class="two-col">
+ <div class="card">
+  <h3 class="panel-title">النضارة والعمر المتبقي</h3>
+  <div class="chart-wrap"><canvas id="freshChart"></canvas></div>
+ </div>
+ <div class="card">
+  <h3 class="panel-title">المقاومة النسبية والرطوبة</h3>
+  <div class="chart-wrap"><canvas id="resChart"></canvas></div>
+ </div>
+ <div class="card">
+  <h3 class="panel-title">المؤشرات الكيميائية والحيوية</h3>
+  <div class="chart-wrap"><canvas id="bioChart"></canvas></div>
+ </div>
+ <div class="card">
+  <h3 class="panel-title">توزيع حالة العبوة الحالية</h3>
+  <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+ </div>
+</section>
+
+<div class="section-head">
+ <h2>06 — سجل القراءات</h2>
+ <small id="recordCount">0 RECORDS</small>
+</div>
+
+<div class="card">
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>الوقت</th>
+     <th>النضارة %</th>
+     <th>المقاومة kΩ</th>
+     <th>ΔR/R0 %</th>
+     <th>الحرارة °C</th>
+     <th>الرطوبة %</th>
+     <th>pH</th>
+     <th>مخاطر العفن %</th>
+    </tr>
+   </thead>
+   <tbody id="historyBody">
+    <tr><td colspan="8" class="empty">لا توجد قراءات محفوظة بعد.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div>
+
+<div class="note">
+ <strong>SCIENTIFIC VALIDATION NOTE</strong><br>
+ 1. اللون المستخدم في هذا النموذج هو مؤشر بصري تقريبي. مستخلص قشر البصل يحتوي على مركبات متعددة، وليس مستشعراً انتقائياً لغاز معين.<br>
+ 2. حساب ΔE هنا يعتمد على تقريب RGB، وليس قياس CIE Lab باستخدام جهاز قياس لوني.<br>
+ 3. الرطوبة وpH ومؤشر الغازات ومخاطر العفن والعمر المتبقي تحتاج إلى معايرة على عينات فراولة حقيقية وبيانات مرجعية مستقلة.<br>
+ 4. نشاط كيس الحديد والملح وحمض الستريك لا يمكن إثباته من اللون أو المقاومة وحدهما؛ يتطلب قياس الأكسجين أو اختباراً مستقلاً.<br>
+ 5. قيمة حاجز ZnO/القهوة افتراضية إلى أن يتم قياس نفاذية بخار الماء والغازات واختبار خواص المادة.
+</div>
+
+<footer class="system-footer">
+ THE CHRYSALIS MATRIX · BIO-NANOMATERIALS RESEARCH PLATFORM<br>
+ EXPERIMENTAL PROTOTYPE · VERSION 1.0
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =====================================
+   THE CHRYSALIS MATRIX
+   Experimental monitoring interface
+===================================== */
+
+const STORAGE_KEY = "chrysalis_matrix_history_v1";
+const MAX_RECORDS = 500;
+
+const COLORS = {
+ fresh: "#E94D78",
+ orange: "#E99B4B",
+ yellow: "#A69A42",
+ green: "#2ECC9A"
+};
+
+const COLOR_REFERENCE = {
+ fresh: {r:233,g:77,b:120},
+ orange:{r:233,g:155,b:75},
+ yellow:{r:166,g:154,b:66},
+ green:{r:46,g:204,b:154}
+};
+
+let currentColor = "#B8294B";
+let currentColorName = "fresh";
+let currentRGB = hexToRGB(currentColor);
+let charts = {};
+let lastResult = null;
+let history = loadHistory();
+
+const $ = id => document.getElementById(id);
+
+function toast(message){
+ const t=$("toast");
+ t.textContent=message;
+ t.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>t.classList.remove("show"),2800);
+}
+
+function clamp(x,min,max){
+ return Math.max(min,Math.min(max,x));
+}
+
+function hexToRGB(hex){
+ const h=hex.replace("#","");
+ return {
+  r:parseInt(h.substring(0,2),16),
+  g:parseInt(h.substring(2,4),16),
+  b:parseInt(h.substring(4,6),16)
+ };
+}
+
+function rgbToHex(rgb){
+ return "#"+[rgb.r,rgb.g,rgb.b]
+ .map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+}
+
+function getColorDistance(a,b){
+ return Math.sqrt(
+  Math.pow(a.r-b.r,2)+
+  Math.pow(a.g-b.g,2)+
+  Math.pow(a.b-b.b,2)
+ );
+}
+
+function getNearestColor(rgb){
+ let nearest="fresh";
+ let min=Infinity;
+ for(const key in COLOR_REFERENCE){
+  const d=getColorDistance(rgb,COLOR_REFERENCE[key]);
+  if(d<min){min=d;nearest=key;}
+ }
+ return {name:nearest,distance:min};
+}
+
+function loadHistory(){
+ try{
+  const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return [];}
+}
+
+function saveHistory(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(history));
+ }catch(e){
+  toast("تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.");
+ }
+}
+
+function getInputValues(){
+ const resistance=Number($("resistance").value);
+ const temperature=Number($("temperature").value);
+ const baseline=Number($("baseline").value);
+
+ if(!Number.isFinite(resistance)||resistance<=0)
+  throw new Error("أدخل مقاومة صحيحة أكبر من صفر.");
+
+ if(!Number.isFinite(baseline)||baseline<=0)
+  throw new Error("أدخل مقاومة مرجعية صحيحة.");
+
+ if(!Number.isFinite(temperature)||temperature < -20 || temperature > 60)
+  throw new Error("تحقق من درجة الحرارة المدخلة.");
+
+ return {resistance,temperature,baseline};
+}
+
+/*
+  Exploratory heuristic model only.
+  These coefficients are illustrative and must not
+  be interpreted as experimentally validated calibration.
+*/
+
+function calculateModel(){
+ const input=getInputValues();
+ const {resistance,temperature,baseline}=input;
+ const rgb=currentRGB;
+
+ const colorDistance=getColorDistance(rgb,COLOR_REFERENCE.fresh);
+ const deltaR=((resistance-baseline)/baseline)*100;
+
+ const nearest=getNearestColor(rgb);
+ const colorScore=clamp(100-(colorDistance/3.2),0,100);
+
+ // A bounded resistance deviation penalty.
+ const resistanceScore=clamp(100-Math.abs(deltaR)*0.65,0,100);
+
+ // A temperature stress penalty relative to 4°C.
+ const temperaturePenalty=clamp(Math.max(0,temperature-4)*3.2,0,75);
+
+ const freshness=clamp(
+  0.56*colorScore+
+  0.29*resistanceScore+
+  0.15*(100-temperaturePenalty),
+  0,100
+ );
+
+ const remaining=clamp((freshness-20)/16,0,7);
+
+ // The following are illustrative proxies, not direct measurements.
+ const moisture=clamp(
+  88+((temperature-4)*-0.8)+Math.max(0,deltaR)*0.12-
+  Math.max(0,50-freshness)*0.15,
+  35,98
+ );
+
+ const ph=clamp(
+  3.3+(100-freshness)*0.045+
+  (nearest.name==="green"?0.45:0),
+  3.3,7.8
+ );
+
+ const gases=clamp(
+  (100-freshness)*0.78+
+  Math.max(0,deltaR)*0.18,
+  0,100
+ );
+
+ const mold=clamp(
+  (100-freshness)*0.55+
+  Math.max(0,temperature-4)*2.5+
+  Math.max(0,moisture-85)*0.8,
+  0,100
+ );
+
+ // Not a measured oxygen-removal efficiency.
+ const oxygen=clamp(
+  100-(Math.max(0,temperature-4)*2.5)-
+  (100-freshness)*0.18,
+  0,100
+ );
+
+ // Placeholder-free fixed engineering assumption:
+ // not experimentally measured permeability performance.
+ const barrier=75;
+
+ return {
+  ...input,
+  rgb:{...rgb},
+  color:rgbToHex(rgb),
+  colorName:nearest.name,
+  colorDistance,
+  deltaE:colorDistance,
+  deltaR,
+  colorScore,
+  resistanceScore,
+  freshness,
+  remaining,
+  moisture,
+  ph,
+  gases,
+  mold,
+  oxygen,
+  barrier,
+  timestamp:new Date().toISOString()
+ };
+}
+
+function getStatus(freshness){
+ if(freshness>=80)return {label:"طازجة جداً",color:"#2ECC9A"};
+ if(freshness>=60)return {label:"بداية تغير",color:"#E99B4B"};
+ if(freshness>=35)return {label:"تحذير",color:"#D8B472"};
+ return {label:"تدهور محتمل",color:"#D84D55"};
+}
+
+function updateStrawberry(result){
+ const body=$("berryBody");
+ const glow=$("strawberry");
+ const status=getStatus(result.freshness);
+
+ let color=COLORS.fresh;
+ if(result.freshness<80)color=COLORS.orange;
+ if(result.freshness<60)color=COLORS.yellow;
+ if(result.freshness<35)color=COLORS.green;
+
+ body.style.fill=color;
+ glow.style.filter=`drop-shadow(0 0 ${10+result.freshness*.22}px ${color})`;
+
+ $("berryCaption").textContent=
+  `FRESHNESS SIGNATURE · ${status.label.toUpperCase()}`;
+}
+
+function updateDashboard(r){
+ lastResult=r;
+ const status=getStatus(r.freshness);
+
+ $("freshness").textContent=r.freshness.toFixed(1)+"%";
+ $("remaining").textContent=r.remaining.toFixed(1);
+ $("moisture").textContent=r.moisture.toFixed(1)+"%";
+ $("ph").textContent=r.ph.toFixed(2);
+ $("gases").textContent=r.gases.toFixed(1)+"%";
+ $("mold").textContent=r.mold.toFixed(1)+"%";
+ $("deltaE").textContent=r.deltaE.toFixed(1);
+ $("deltaR").textContent=(r.deltaR>=0?"+":"")+r.deltaR.toFixed(1)+"%";
+
+ $("oxygen").textContent=r.oxygen.toFixed(0)+"%";
+ $("barrier").textContent=r.barrier.toFixed(0)+"%";
+ $("oxygenBar").style.width=r.oxygen+"%";
+ $("barrierBar").style.width=r.barrier+"%";
+
+ $("freshStatus").textContent=status.label;
+ $("freshStatus").style.color=status.color;
+
+ $("colorState").textContent=colorNameArabic(r.colorName);
+ $("colorPreview").style.background=r.color;
+ $("inputColorPreview").style.background=r.color;
+ $("colorDescription").textContent=
+  "أقرب لون مرجعي: "+colorNameArabic(r.colorName);
+
+ updateStrawberry(r);
+ updateCharts();
+}
+
+function colorNameArabic(name){
+ return {
+  fresh:"وردي محمر",
+  orange:"برتقالي",
+  yellow:"أصفر زيتوني",
+  green:"أخضر"
+ }[name]||"غير محدد";
+}
+
+function refresh(){
+ try{
+  const result=calculateModel();
+  updateDashboard(result);
+  return result;
+ }catch(e){
+  toast(e.message);
+  return null;
+ }
+}
+
+function quickColor(name){
+ currentColor=COLORS[name];
+ currentRGB=hexToRGB(currentColor);
+ currentColorName=name;
+ $("colorPicker").value=currentColor;
+ $("inputColorPreview").style.background=currentColor;
+ $("cameraPreview").style.display="none";
+ refresh();
+ toast("تم تطبيق المعايرة اللونية: "+colorNameArabic(name));
+}
+
+$("colorPicker").addEventListener("input",e=>{
+ currentColor=e.target.value;
+ currentRGB=hexToRGB(currentColor);
+ currentColorName=getNearestColor(currentRGB).name;
+ $("inputColorPreview").style.background=currentColor;
+ refresh();
+});
+
+$("resistance").addEventListener("input",refresh);
+$("temperature").addEventListener("input",refresh);
+$("baseline").addEventListener("input",refresh);
+
+function setBaseline(){
+ const r=Number($("resistance").value);
+ if(!Number.isFinite(r)||r<=0){
+  toast("قيمة المقاومة غير صحيحة");
+  return;
+ }
+ $("baseline").value=r;
+ refresh();
+ toast("تم تعيين المقاومة الحالية كمرجع R0");
+}
+
+/* Image color extraction */
+
+$("imageInput").addEventListener("change",function(event){
+ const file=event.target.files?.[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  toast("يرجى اختيار صورة.");
+  return;
+ }
+
+ const img=new Image();
+ const url=URL.createObjectURL(file);
+
+ img.onload=function(){
+  const canvas=$("imageCanvas");
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const size=100;
+  canvas.width=size;
+  canvas.height=size;
+
+  const scale=Math.max(size/img.width,size/img.height);
+  const w=img.width*scale;
+  const h=img.height*scale;
+
+  ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+
+  // Average color of the central 30% region.
+  const x0=Math.floor(size*.35);
+  const y0=Math.floor(size*.35);
+  const width=Math.floor(size*.30);
+  const height=Math.floor(size*.30);
+  const data=ctx.getImageData(x0,y0,width,height).data;
+
+  let rr=0,gg=0,bb=0,count=0;
+  for(let i=0;i<data.length;i+=4){
+   if(data[i+3]<100)continue;
+   rr+=data[i];
+   gg+=data[i+1];
+   bb+=data[i+2];
+   count++;
+  }
+
+  if(!count){
+   toast("تعذر استخراج اللون.");
+   URL.revokeObjectURL(url);
+   return;
+  }
+
+  currentRGB={
+   r:rr/count,
+   g:gg/count,
+   b:bb/count
+  };
+
+  currentColor=rgbToHex(currentRGB);
+  currentColorName=getNearestColor(currentRGB).name;
+  $("colorPicker").value=currentColor;
+  $("inputColorPreview").style.background=currentColor;
+
+  $("cameraPreview").src=url;
+  $("cameraPreview").style.display="block";
+
+  refresh();
+  toast("تم استخراج متوسط اللون من منتصف الصورة.");
+ };
+
+ img.onerror=function(){
+  URL.revokeObjectURL(url);
+  toast("تعذر فتح الصورة.");
+ };
+
+ img.src=url;
+});
+
+/* NFC */
+
+async function scanNFC(){
+ $("nfcStatus").textContent="CHECKING...";
+ const result=refresh();
+ if(!result)return;
+
+ /*
+  Web NFC is not supported in iOS Safari.
+  On supported browsers, NDEFReader can read compatible tags.
+  A standard NFC tag does not measure gas or resistance.
+ */
+
+ if("NDEFReader" in window){
+  try{
+   const reader=new NDEFReader();
+   await reader.scan();
+
+   $("nfcStatus").textContent="SCANNING";
+
+   reader.onreading=event=>{
+    $("nfcStatus").textContent="TAG DETECTED";
+    toast("تم اكتشاف NFC Tag. لا يحتوي هذا الحدث تلقائياً على قراءة المستشعر.");
+
+    recordReading("NFC_TAG_DETECTED");
+   };
+
+   reader.onreadingerror=()=>{
+    $("nfcStatus").textContent="READ ERROR";
+    toast("تعذرت قراءة بيانات الوسم.");
+   };
+
+   toast("ضع الوسم بالقرب من الهاتف.");
+   return;
+  }catch(error){
+   $("nfcStatus").textContent="MANUAL MODE";
+   toast("تعذر بدء قراءة NFC. يمكنك تسجيل حدث المسح يدوياً.");
+   return;
+  }
+ }
+
+ // iOS Safari fallback.
+ $("nfcStatus").textContent="IOS COMPATIBLE MODE";
+ recordReading("NFC_EVENT_MANUAL");
+ toast("تم تسجيل حدث مسح NFC تجريبياً. لم تتم قراءة بيانات المستشعر.");
+}
+
+function openNFCInfo(){
+ alert(
+  "NFC 13.56 MHz\n\n"+
+  "يمكن لـ iPhone 16 قراءة ملصقات NFC المتوافقة وفتح رابط التطبيق.\n"+
+  "لكن Safari لا يوفر Web NFC API القياسي لقراءة NDEF مباشرة.\n\n"+
+  "الملصق السلبي لا يقيس المقاومة أو تركيز الغازات.\n"+
+  "يتطلب نقل قراءات المستشعر دائرة إلكترونية مناسبة وواجهة اتصال مستقلة."
+ );
+}
+
+/* Reading history */
+
+function recordReading(source="MANUAL"){
+ const result=refresh();
+ if(!result)return;
+
+ const entry={
+  id:Date.now(),
+  source,
+  ...result
+ };
+
+ history.push(entry);
+ if(history.length>MAX_RECORDS)history=history.slice(-MAX_RECORDS);
+
+ saveHistory();
+ renderHistory();
+ updateCharts();
+
+ toast("تم حفظ القراءة بنجاح.");
+}
+
+function renderHistory(){
+ const body=$("historyBody");
+ $("recordCount").textContent=history.length+" RECORDS";
+
+ if(!history.length){
+  body.innerHTML='<tr><td colspan="8" class="empty">لا توجد قراءات محفوظة بعد.</td></tr>';
+  return;
+ }
+
+ body.innerHTML=history.slice().reverse().map(r=>`
+  <tr>
+   <td>${escapeHTML(new Date(r.timestamp).toLocaleString("ar-EG"))}</td>
+   <td>${Number(r.freshness).toFixed(1)}</td>
+   <td>${Number(r.resistance).toFixed(2)}</td>
+   <td>${Number(r.deltaR).toFixed(2)}</td>
+   <td>${Number(r.temperature).toFixed(1)}</td>
+   <td>${Number(r.moisture).toFixed(1)}</td>
+   <td>${Number(r.ph).toFixed(2)}</td>
+   <td>${Number(r.mold).toFixed(1)}</td>
+  </tr>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+function clearHistory(){
+ if(!confirm("هل تريد حذف كل القراءات المحفوظة؟"))return;
+ history=[];
+ saveHistory();
+ renderHistory();
+ updateCharts();
+ toast("تم مسح السجل.");
+}
+
+/* CSV Export */
+
+function exportCSV(){
+ if(!history.length){
+  toast("لا يوجد سجل لتصديره.");
+  return;
+ }
+
+ const columns=[
+  ["timestamp","Timestamp"],
+  ["source","Source"],
+  ["freshness","Freshness_Percent"],
+  ["remaining","Estimated_Remaining_Days"],
+  ["resistance","Resistance_kOhm"],
+  ["baseline","Baseline_kOhm"],
+  ["deltaR","DeltaR_R0_Percent"],
+  ["temperature","Temperature_C"],
+  ["moisture","Estimated_Moisture_Percent"],
+  ["ph","Estimated_pH"],
+  ["gases","Estimated_Volatile_Index"],
+  ["mold","Estimated_Mold_Risk_Percent"],
+  ["deltaE","RGB_Color_Distance"],
+  ["oxygen","Modelled_Oxygen_Scavenger_Index"],
+  ["barrier","Assumed_ZnO_Coffee_Barrier_Index"],
+  ["color","RGB_Color_Hex"]
+ ];
+
+ const rows=[
+  columns.map(c=>c[1]).join(","),
+  ...history.map(r=>columns.map(c=>{
+   const v=r[c[0]]??"";
+   return '"'+String(v).replace(/"/g,'""')+'"';
+  }).join(","))
+ ];
+
+ const blob=new Blob(
+  ["\uFEFF"+rows.join("\r\n")],
+  {type:"text/csv;charset=utf-8"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Chrysalis_Matrix_Data.csv";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+
+ toast("تم تصدير سجل البيانات.");
+}
+
+/* Charts */
+
+const chartColors={
+ gold:"#D8B472",
+ ruby:"#B8294B",
+ emerald:"#2ECC9A",
+ orange:"#E99B4B",
+ blue:"#66B9D7",
+ muted:"#8D8491"
+};
+
+function chartOptions(yTitle=""){
+ return {
+  responsive:true,
+  maintainAspectRatio:false,
+  interaction:{mode:"index",intersect:false},
+  plugins:{
+   legend:{
+    labels:{color:"#CFC5CE",font:{family:"Cairo",size:10},usePointStyle:true}
+   },
+   tooltip:{
+    backgroundColor:"#211C26",
+    titleColor:"#D8B472",
+    bodyColor:"#FFFFFF",
+    borderColor:"rgba(216,180,114,.3)",
+    borderWidth:1
+   }
+  },
+  scales:{
+   x:{
+    ticks:{color:"#8D8491",font:{family:"Cairo",size:9},maxRotation:0},
+    grid:{color:"rgba(255,255,255,.04)"}
+   },
+   y:{
+    beginAtZero:true,
+    ticks:{color:"#8D8491",font:{size:9}},
+    grid:{color:"rgba(255,255,255,.06)"},
+    title:{display:!!yTitle,text:yTitle,color:"#AFA5B0"}
+   }
+  }
+ };
+}
+
+function initCharts(){
+ if(typeof Chart==="undefined"){
+  toast("تعذر تحميل Chart.js. تحقق من اتصال الإنترنت.");
+  return;
+ }
+
+ const common=chartOptions();
+
+ charts.fresh=new Chart($("freshChart"),{
+  type:"line",
+  data:{
+   labels:[],
+   datasets:[
+    {
+     label:"النضارة %",
+     data:[],
+     borderColor:chartColors.ruby,
+     backgroundColor:"rgba(184,41,75,.13)",
+     fill:true,
+     tension:.35,
+     pointRadius:4
+    },
+    {
+     label:"العمر المتبقي",
+     data:[],
+     borderColor:chartColors.gold,
+     tension:.35,
+     pointRadius:3
+    }
+   ]
+  },
+  options:common
+ });
+
+ charts.res=new Chart($("resChart"),{
+  type:"line",
+  data:{
+   labels:[],
+   datasets:[
+    {
+     label:"ΔR/R0 %",
+     data:[],
+     borderColor:chartColors.gold,
+     tension:.35
+    },
+    {
+     label:"الرطوبة %",
+     data:[],
+     borderColor:chartColors.blue,
+     tension:.35
+    }
+   ]
+  },
+  options:common
+ });
+
+ charts.bio=new Chart($("bioChart"),{
+  type:"bar",
+  data:{
+   labels:["غازات","مخاطر العفن","الأكسجين","الرطوبة"],
+   datasets:[{
+    label:"المؤشر %",
+    data:[0,0,0,0],
+    backgroundColor:[
+     chartColors.orange,
+     chartColors.ruby,
+     chartColors.emerald,
+     chartColors.blue
+    ],
+    borderRadius:7
+   }]
+  },
+  options:common
+ });
+
+ charts.status=new Chart($("statusChart"),{
+  type:"doughnut",
+  data:{
+   labels:["نضارة","تدهور مقدر"],
+   datasets:[{
+    data:[100,0],
+    backgroundColor:[chartColors.emerald,chartColors.ruby],
+    borderWidth:0,
+    hoverOffset:8
+   }]
+  },
+  options:{
+   responsive:true,
+   maintainAspectRatio:false,
+   cutout:"70%",
+   plugins:{
+    legend:{
+     position:"bottom",
+     labels:{color:"#CFC5CE",font:{family:"Cairo",size:10},usePointStyle:true}
+    }
+   }
+  }
+ });
+}
+
+function updateCharts(){
+ if(!charts.fresh)return;
+
+ const recent=history.slice(-30);
+ const current=lastResult;
+
+ const labels=recent.map((r,i)=>{
+  return "R"+(history.length-recent.length+i+1);
+ });
+
+ charts.fresh.data.labels=labels;
+ charts.fresh.data.datasets[0].data=recent.map(r=>r.freshness);
+ charts.fresh.data.datasets[1].data=recent.map(r=>r.remaining);
+ charts.fresh.update();
+
+ charts.res.data.labels=labels;
+ charts.res.data.datasets[0].data=recent.map(r=>r.deltaR);
+ charts.res.data.datasets[1].data=recent.map(r=>r.moisture);
+ charts.res.update();
+
+ if(current){
+  charts.bio.data.datasets[0].data=[
+   current.gases,
+   current.mold,
+   current.oxygen,
+   current.moisture
+  ];
+
+  charts.status.data.datasets[0].data=[
+   current.freshness,
+   100-current.freshness
+  ];
+ }else if(recent.length){
+  const last=recent[recent.length-1];
+  charts.bio.data.datasets[0].data=[
+   last.gases,last.mold,last.oxygen,last.moisture
+  ];
+  charts.status.data.datasets[0].data=[
+   last.freshness,100-last.freshness
+  ];
+ }
+
+ charts.bio.update();
+ charts.status.update();
+}
+
+/* Initial application state */
+
+initCharts();
+renderHistory();
+
+if(history.length){
+ const last=history[history.length-1];
+ currentColor=last.color||COLORS.fresh;
+ currentRGB=last.rgb||hexToRGB(currentColor);
+ $("colorPicker").value=currentColor;
+ $("resistance").value=last.resistance;
+ $("temperature").value=last.temperature;
+ $("baseline").value=last.baseline;
+}
+
+refresh();
+updateCharts();
+
+</script>
+</body>
+</html>
+</pre>
+        </body>
+    </html>
